@@ -1,5 +1,6 @@
 import { useT } from "@pochimail/ui/i18n/i18n-provider.tsx";
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import { causeName } from "#shared/cause-name.ts";
 import { ErrorScreen } from "./error-screen.tsx";
 
 type Props = { children: ReactNode };
@@ -11,7 +12,7 @@ function ErrorState({ error }: { error: Error }) {
     <ErrorScreen
       title={t("shell.error.title")}
       description={t("shell.error.body")}
-      details={error.message}
+      details={causeName(error)}
       onRetry={() => window.location.reload()}
     />
   );
@@ -28,8 +29,7 @@ export class AppErrorBoundary extends Component<Props, State> {
     console.error(
       JSON.stringify({
         event: "renderer-error",
-        message: error.message,
-        stack: error.stack,
+        cause: causeName(error),
         componentStack: info.componentStack,
       }),
     );
