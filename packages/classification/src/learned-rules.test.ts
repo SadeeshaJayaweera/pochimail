@@ -101,8 +101,8 @@ describe("MoveToType", () => {
     expect(rules.all().map((r) => r.type)).toEqual(["newsletter"]);
   });
 
-  // Guards: MoveToType returning ok when persisting the learned correction fails.
-  it("propagates an error when recording the correction fails", async () => {
+  // Guards: MoveToType losing a correction failure or falsely reporting the committed move as failed.
+  it("keeps the move successful and reports the correction error code separately", async () => {
     const c = createInMemoryClassification();
     await c.seed({ 1: { message: { from: "news@example.com" }, category: "newsletter" } });
     const failing = new StorageError("disk full");
@@ -114,6 +114,6 @@ describe("MoveToType", () => {
       clock,
     });
     const result = await move.execute(WS_A, "msg-1" as MessageId, "personal", live());
-    expect(result).toEqual(err(failing));
+    expect(result).toEqual(ok({ previous: "newsletter", correctionError: "storage.failed" }));
   });
 });

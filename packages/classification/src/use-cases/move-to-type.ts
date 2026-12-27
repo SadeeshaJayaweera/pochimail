@@ -17,6 +17,7 @@ interface MoveToTypeDeps {
 
 interface MoveToTypeResult {
   readonly previous: EmailType | undefined;
+  readonly correctionError?: string;
 }
 
 export class MoveToType {
@@ -52,7 +53,9 @@ export class MoveToType {
     }, signal);
     if (!moved.ok) return moved.error.code === "operation.cancelled" ? err(moved.error) : moved;
     const corrected = await this.deps.correction.execute(workspaceId, messageId, type);
-    if (!corrected.ok) return corrected;
-    return ok({ previous: before.ok ? before.value.category : undefined });
+    return ok({
+      previous: before.ok ? before.value.category : undefined,
+      ...(corrected.ok ? {} : { correctionError: corrected.error.code }),
+    });
   }
 }
