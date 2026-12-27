@@ -35,16 +35,20 @@ export function createOutboxRelay(deps: OutboxRelayDeps): OutboxRelay {
         for (const record of page.value) {
           if (signal?.aborted) return ok({ delivered, rejected });
           const { entry } = record;
+          let wasRejected = false;
           if (entry.kind === "event") {
             const published = await deps.bus.publish(entry.event);
-            if (!published.ok) rejected += 1;
+            if (!published.ok) {
+              rejected += 1;
+              wasRejected = true;
+            }
           } else {
             const queued = await deps.queue.enqueue(entry.workspaceId, entry.job);
             if (!queued.ok) return err(queued.error);
           }
           const marked = await deps.store.markDelivered(record.id);
           if (!marked.ok) return err(marked.error);
-          delivered += 1;
+          if (!wasRejected) delivered += 1;
         }
       }
       return ok({ delivered, rejected });
