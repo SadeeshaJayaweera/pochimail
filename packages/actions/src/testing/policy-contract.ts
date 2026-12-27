@@ -101,10 +101,10 @@ export function authorizeContract(authorize: Authorize, labels: PolicyLabels): v
       expect(
         reasonFor(withEvidence({ accepted: { ...accepted, senderHash: "" }, senderHashes: [""] })),
       ).toBe("sender-not-accepted");
-      for (const mode of ["watch", "failed"] as const)
-        expect(reasonFor(withEvidence({ accepted: { ...accepted, mode } }))).toBe(
-          "sender-not-accepted",
-        );
+      expect(reasonFor(withEvidence({ accepted: { ...accepted, mode: "failed" } }))).toBe(
+        "sender-not-accepted",
+      );
+      expect(reasonFor(withEvidence({ accepted: { ...accepted, mode: "watch" } }))).toBe("allowed");
     });
 
     it("refuses protected categories, even mixed with open ones", () => {

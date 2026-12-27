@@ -38,7 +38,7 @@ function acceptedSender(
   if (command.kind !== "archive") return deny("not-autopilot-eligible");
   const { senderHash, since, mode } = evidence.accepted;
   if (
-    mode !== "archive" ||
+    mode === "failed" ||
     senderHash === "" ||
     evidence.senderHashes.length === 0 ||
     evidence.senderHashes.some((hash) => hash !== senderHash)
