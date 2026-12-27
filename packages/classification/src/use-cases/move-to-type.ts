@@ -51,7 +51,8 @@ export class MoveToType {
       return tx.repositories.derived.save(derived);
     }, signal);
     if (!moved.ok) return moved.error.code === "operation.cancelled" ? err(moved.error) : moved;
-    await this.deps.correction.execute(workspaceId, messageId, type);
+    const corrected = await this.deps.correction.execute(workspaceId, messageId, type);
+    if (!corrected.ok) return corrected;
     return ok({ previous: before.ok ? before.value.category : undefined });
   }
 }
