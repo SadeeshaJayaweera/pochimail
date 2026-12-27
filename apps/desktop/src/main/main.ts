@@ -32,6 +32,7 @@ import { registerOsCalls } from "./os-calls.ts";
 import { createOsScope } from "./os-scope.ts";
 import { createSecretVault, SECRETS_FILE, type SecretVault } from "./secret-vault.ts";
 import {
+  blockedRequestHost,
   hardenWebContents,
   isAppUrl,
   isRequestAllowed,
@@ -69,7 +70,7 @@ const lockDownSession = (): void => {
         JSON.stringify({
           level: "warn",
           event: "request-blocked",
-          host: URL.parse(details.url)?.host || "invalid-url",
+          host: blockedRequestHost(details.url),
         }),
       );
     callback({ cancel: !allowed });
