@@ -11,6 +11,11 @@ Free and open source ([AGPL-3.0](LICENSE)). The assistant is **Pochi**, a small 
 
 Pochimail is **not a mail client**: any single email opens in your usual mail app. v1 supports Gmail; Outlook and other providers come in v1.2.
 
+## Prompts to expect
+Pochimail is unverified: at Google's "unverified app" warning, choose **Advanced**, then **Go to Pochimail (unsafe)**. Sign-in happens in your browser: Pochimail never sees your password. Google allows up to 100 new users in total.
+
+While builds are unsigned, macOS will likely ask once per update for your login password. **Always Allow** covers that version.
+
 ## The privacy promise
 - **Your email stays on this computer.** There is no Pochimail server.
 - **Local AI only.** Models run on your device and are downloaded once, checksummed.
