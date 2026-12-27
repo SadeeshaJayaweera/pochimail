@@ -46,8 +46,8 @@ it("logs a render failure as the renderer-error event without the raw message or
   expect(JSON.stringify(events)).not.toContain("screen failed");
 });
 
-// Guards: a crash screen that leaks raw error messages or offers no way forward.
-it("shows plain words with one action and keeps only the error type behind Show details", () => {
+// Guards: a crash screen that leaks raw error messages or shows an unhelpful bare error class name.
+it("shows plain words with one action and a friendly category behind Show details", () => {
   vi.spyOn(console, "error").mockImplementation(() => undefined);
   render(
     <I18nProvider locale="en">
@@ -58,8 +58,8 @@ it("shows plain words with one action and keeps only the error type behind Show 
   );
   expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
   expect(screen.queryByText("screen failed")).toBeNull();
-  expect(screen.queryByText("TypeError")).toBeNull();
+  expect(screen.queryByText("A screen could not be displayed (TypeError)")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Show details" }));
-  expect(screen.getByText("TypeError")).toBeTruthy();
+  expect(screen.getByText("A screen could not be displayed (TypeError)")).toBeTruthy();
   expect(screen.queryByText("screen failed")).toBeNull();
 });

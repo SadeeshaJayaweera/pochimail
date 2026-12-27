@@ -6,13 +6,22 @@ import { ErrorScreen } from "./error-screen.tsx";
 type Props = { children: ReactNode };
 type State = { error: Error | null };
 
+const describeCause = (error: Error): string => {
+  const cause = causeName(error);
+  if (cause === "StorageError") return `Local data could not be read (${cause})`;
+  if (cause === "ChunkLoadError") return `Part of the app failed to load (${cause})`;
+  if (cause === "NetworkError" || cause === "Offline")
+    return `A network connection could not be completed (${cause})`;
+  return `A screen could not be displayed (${cause})`;
+};
+
 function ErrorState({ error }: { error: Error }) {
   const t = useT();
   return (
     <ErrorScreen
       title={t("shell.error.title")}
       description={t("shell.error.body")}
-      details={causeName(error)}
+      details={describeCause(error)}
       onRetry={() => window.location.reload()}
     />
   );
