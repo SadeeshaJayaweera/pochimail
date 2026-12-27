@@ -69,7 +69,7 @@ const lockDownSession = (): void => {
         JSON.stringify({
           level: "warn",
           event: "request-blocked",
-          host: new URL(details.url).host,
+          host: URL.parse(details.url)?.host || "invalid-url",
         }),
       );
     callback({ cancel: !allowed });
