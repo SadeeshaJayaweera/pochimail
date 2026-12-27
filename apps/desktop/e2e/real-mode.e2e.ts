@@ -136,7 +136,7 @@ test("real mode: Welcome, sign-in against the fake provider, first scan, and the
 
     const third = await launchApp({ real: { seam, userData }, storage: "kept" });
     try {
-      // Linux CI has no keychain, so a fresh start asks how to store data before Welcome.
+      // A kept profile starts with --password-store=basic, so Linux asks how to store data first.
       await expect(
         third.page
           .getByRole("button", { name: copy("connect.gmail") })
