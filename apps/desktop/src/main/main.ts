@@ -32,10 +32,10 @@ import { registerOsCalls } from "./os-calls.ts";
 import { createOsScope } from "./os-scope.ts";
 import { createSecretVault, SECRETS_FILE, type SecretVault } from "./secret-vault.ts";
 import {
-  blockedRequestHost,
   hardenWebContents,
   isAppUrl,
   isRequestAllowed,
+  logBlockedRequest,
   sessionEgress,
   webPreferences,
 } from "./security.ts";
@@ -65,14 +65,7 @@ const lockDownSession = (): void => {
       devServerOrigin,
       allowlist: sessionEgress.hosts(),
     });
-    if (!allowed)
-      console.warn(
-        JSON.stringify({
-          level: "warn",
-          event: "request-blocked",
-          host: blockedRequestHost(details.url),
-        }),
-      );
+    if (!allowed) logBlockedRequest(details.url);
     callback({ cancel: !allowed });
   });
 };

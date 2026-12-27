@@ -46,6 +46,16 @@ export const isRequestAllowed = (
 export const blockedRequestHost = (rawUrl: string): string =>
   URL.parse(rawUrl)?.host || "invalid-url";
 
+export const logBlockedRequest = (rawUrl: string): void => {
+  console.warn(
+    JSON.stringify({
+      level: "warn",
+      event: "request-blocked",
+      host: blockedRequestHost(rawUrl),
+    }),
+  );
+};
+
 export const hardenWebContents = (
   contents: WebContents,
   appOrigin: (url: string) => boolean,
