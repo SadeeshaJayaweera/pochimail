@@ -14,10 +14,9 @@ export class UnkeepSender {
   ): AsyncResult<void, StorageError | Cancelled> {
     return this.deps.uow.run(async (tx) => {
       const { keepRules, senderDomains } = tx.repositories;
-      const value = senderKey.slice(2);
       const hashes = senderKey.startsWith("d:")
-        ? await senderDomains.hashesOf(workspaceId, accountId, value)
-        : ok([value]);
+        ? await senderDomains.hashesOf(workspaceId, accountId, senderKey.slice(2))
+        : ok([senderKey.startsWith("s:") ? senderKey.slice(2) : senderKey]);
       if (!hashes.ok) return hashes;
       for (const hash of hashes.value) {
         const removed = await keepRules.remove(workspaceId, accountId, hash);

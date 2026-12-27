@@ -142,6 +142,18 @@ describe("removing Keep", () => {
       unwrap(await cleanup.uow.reads.keepRules.list(WS_A, ACCOUNT_1, hash)).length;
     expect([await kept(gone), await kept(stays)]).toEqual([0, 1]);
   });
+
+  // Guards: an unprefixed sender hash losing its first two characters and failing to remove Keep.
+  it("removes it from a sender named by an unprefixed hash", async () => {
+    const cleanup = createInMemoryCleanup();
+    const keep = new KeepSender({ uow: cleanup.uow, clock: fakeClock() });
+    const hash = fakeSenderHash(ACCOUNT_1, "plain@example.com");
+    unwrap(await keep.execute(WS_A, ACCOUNT_1, hash));
+
+    unwrap(await new UnkeepSender({ uow: cleanup.uow }).execute(WS_A, ACCOUNT_1, hash));
+
+    expect(unwrap(await cleanup.uow.reads.keepRules.list(WS_A, ACCOUNT_1, hash))).toHaveLength(0);
+  });
 });
 
 describe("a learned type", () => {
