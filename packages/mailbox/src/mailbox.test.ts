@@ -48,4 +48,19 @@ describe("registrableDomain", () => {
     expect(registrableDomain("localhost")).toBe("localhost");
     expect(registrableDomain("")).toBe("");
   });
+
+  it.each([
+    ["impots.gouv.fr", "impots.gouv.fr"],
+    ["mail.mof.go.jp", "mof.go.jp"],
+    ["mail.sat.gob.mx", "sat.gob.mx"],
+    ["news.example.co.jp", "example.co.jp"],
+    ["mail.ox.ac.uk", "ox.ac.uk"],
+    ["www.hmrc.gov.uk", "hmrc.gov.uk"],
+    ["shop.example.com.au", "example.com.au"],
+    ["health.vic.gov.au", "health.vic.gov.au"],
+    ["mail.stmarys.kent.sch.uk", "stmarys.kent.sch.uk"],
+    ["trf1.jus.br", "trf1.jus.br"],
+  ])("never names a sender of %s after a public suffix", (host, domain) => {
+    expect(registrableDomain(`a@${host}`)).toBe(domain);
+  });
 });
